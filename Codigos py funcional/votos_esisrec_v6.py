@@ -24,7 +24,7 @@ URL_SISTEMA = "https://esisrec.inss.gov.br/esisrec/"
 # False = registra o voto de verdade.
 DRY_RUN = False
 
-MIN_CARACTERES = 10
+MIN_CARACTERES = 20
 
 SEL = {
     # Paginadores da lista de processos (o de cima e o de baixo; a tela pode ter só um deles)

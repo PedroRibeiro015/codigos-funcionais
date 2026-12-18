@@ -28,7 +28,12 @@ DRY_RUN = False
 # Deixe "" para percorrer a lista inteira (Consultar + todas as páginas).
 PROCESSO_UNICO = ""
 
-MIN_CARACTERES = 10
+# Para retomar a lista A PARTIR de um processo (ele incluído), coloque o número aqui.
+# O script coleta a lista inteira normalmente e pula os processos anteriores a ele.
+# Deixe "" para começar do primeiro.
+COMECAR_DO_PROCESSO = ""
+
+MIN_CARACTERES = 20
 
 SEL = {
     # Paginadores da lista de processos (o de cima e o de baixo; a tela pode ter só um deles)
@@ -200,6 +205,21 @@ def ir_para_proxima_pagina(page, antes, timeout=60):
     except Exception as e:
         print(f" Erro ao ir para a próxima página: {type(e).__name__}: {e}")
     return "falhou"
+
+
+def a_partir_do_processo(todos, numero):
+    """Devolve a lista a partir de 'numero' (incluído). Lista vazia se ele não estiver nela."""
+    numero = numero.strip()
+    if not numero:
+        return todos
+    if numero not in todos:
+        print(f" O processo {numero} não está na lista coletada ({len(todos)} processos). "
+              "Confira o número e a sessão escolhida.")
+        return []
+    inicio = todos.index(numero)
+    print(f" Começando do processo {numero}: pulando {inicio}, "
+          f"restam {len(todos) - inicio} de {len(todos)}.")
+    return todos[inicio:]
 
 
 def coletar_todos_processos(page):
@@ -532,6 +552,7 @@ def main():
                 esperar_lista(page)
                 print(" Lista detectada.")
                 todos = coletar_todos_processos(page)
+                todos = a_partir_do_processo(todos, COMECAR_DO_PROCESSO)
             if not todos:
                 print(" Nenhum processo encontrado. Encerrando.")
                 return
